@@ -12,7 +12,12 @@ export default function Navbar({ user, onLogout, activePage, setActivePage, show
       const controller = new AbortController();
       const id = setTimeout(() => controller.abort(), 3000);
       
-      const res = await fetch(api.getBackendUrl(), { signal: controller.signal });
+      const res = await fetch(`${api.getBackendUrl()}/api/events`, { 
+        signal: controller.signal,
+        headers: {
+          'ngrok-skip-browser-warning': 'true'
+        }
+      });
       clearTimeout(id);
       
       if (res.ok) {

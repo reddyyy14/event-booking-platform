@@ -4,6 +4,11 @@
 const getBaseUrl = () => {
   const customUrl = localStorage.getItem('custom_backend_url');
   if (customUrl) return customUrl;
+  
+  // Build-time environment variable fallback for production hosting
+  const envUrl = import.meta.env.VITE_API_BASE_URL;
+  if (envUrl) return envUrl;
+  
   return 'http://localhost:5000';
 };
 
@@ -16,6 +21,7 @@ const request = async (endpoint, options = {}) => {
 
   const headers = {
     'Content-Type': 'application/json',
+    'ngrok-skip-browser-warning': 'true',
     ...(token && { 'Authorization': `Bearer ${token}` }),
     ...options.headers
   };
