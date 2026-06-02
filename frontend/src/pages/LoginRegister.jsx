@@ -90,7 +90,6 @@ export default function LoginRegister({ onLoginSuccess, showToast, setActivePage
               <input
                 type="text"
                 className="form-input"
-                placeholder="Sai Charan"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -103,7 +102,6 @@ export default function LoginRegister({ onLoginSuccess, showToast, setActivePage
             <input
               type="email"
               className="form-input"
-              placeholder="charan@platform.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -115,7 +113,6 @@ export default function LoginRegister({ onLoginSuccess, showToast, setActivePage
             <input
               type="password"
               className="form-input"
-              placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
